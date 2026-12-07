@@ -1,0 +1,129 @@
+---
+import { press } from '../data/site';
+
+const accent = '#ECBF97';
+const text = '#F5F2EA';
+const bg = '#0B0C0E';
+const words = press.words;
+const stats = press.captions.map((c) =>
+  c.split('·').map((x) => x.split('|').map((y) => y.trim())).filter((x) => x[0]).slice(0, 3),
+);
+const layers: [string, string][] = [
+  ['heel', '/img/stack-heel.webp'],
+  ['plain', '/img/press-patty-flat.webp'],
+  ['ball', '/img/press-ball.webp'],
+  ['pa', '/img/stack-patty-a.webp'],
+  ['pb', '/img/stack-patty-b.webp'],
+  ['sauce', '/img/stack-sauce.webp'],
+  ['crown', '/img/stack-crown.webp'],
+  ['press', '/img/press-iron.webp'],
+  ['jetL', '/img/press-jet.webp'],
+  ['jetR', '/img/press-jet.webp'],
+  ['cloud', '/img/press-cloud.webp'],
+];
+---
+<section class="press" id="press">
+  <div class="hpx" data-pressline style={`background:${bg};height:360vh`}>
+    <div class="hpx-stage" data-stage style={`--hpxbg:${bg}`}>
+      <h2 class="hpx-sr">{words.join(', ')}</h2>
+      <div class="hpx-glow" style={`background:radial-gradient(58% 46% at 50% 50%, color-mix(in srgb, ${accent} 13%, transparent), transparent 72%)`}></div>
+      <div class="hpx-track" data-ref="track">
+        {words.map((w, e) => (
+          <div>
+            <div class="hpx-word" data-ref={`w${e}`} aria-hidden="true" style={`color:${accent}`}>
+              <span class="hpx-wi" data-ref={`wi${e}`}>
+                <i class="hpx-probe" data-ref={`wp${e}`}></i>
+                <span class="hpx-wo">{w}</span>
+                <span class="hpx-wf" data-ref={`wf${e}`}>{w}</span>
+              </span>
+            </div>
+            <div class="hpx-scap hpx-hasst hpx-nonum" data-ref={`scap${e}`} style={`color:${text}`}>
+              <div class="hpx-st">
+                {stats[e].map(([big, small]) => (
+                  <div>
+                    <strong style={`color:${accent}`}>{big}</strong>
+                    <span>{small}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+        <div class="hpx-sh" data-ref="sh0"></div>
+        <div class="hpx-sh" data-ref="sh2"></div>
+        {layers.map(([k, src]) => (
+          <img class="hpx-l" data-ref={k} src={src} alt="" draggable="false" decoding="async" />
+        ))}
+      </div>
+      <div class="hpx-fadeb"></div>
+    </div>
+    <div class="hpx-fly" aria-hidden="true">
+      <div class="hpx-sh" data-ref="flysh"></div>
+      <img class="hpx-l" data-ref="fly" src="/img/press-ball.webp" alt="" draggable="false" decoding="async" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .press { position: relative; display: flex; flex-direction: column; width: 100%; }
+  .hpx { position: relative; width: 100%; }
+  .hpx :global(.hpx-stage) { position: sticky; top: 0; width: 100%; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
+  .hpx :global(.hpx-sr) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hpx :global(.hpx-word) {
+    position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1; will-change: transform;
+    pointer-events: none; user-select: none; --hpxs: 2px;
+    font-family: 'Titan One', sans-serif; font-weight: 400; text-transform: uppercase;
+  }
+  .hpx :global(.hpx-wi) { position: relative; display: inline-block; }
+  .hpx :global(.hpx-probe) { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+  .hpx :global(.hpx-wo) { -webkit-text-fill-color: transparent; -webkit-text-stroke: var(--hpxs) currentColor; }
+  .hpx :global(.hpx-wf) { position: absolute; left: 0; top: 0; -webkit-text-stroke: var(--hpxs) currentColor; will-change: clip-path; }
+  .hpx :global(.hpx-glow) { position: absolute; inset: 0; pointer-events: none; }
+  .hpx :global(.hpx-track) { position: absolute; left: 0; top: 0; width: 0; height: 100%; will-change: transform; }
+  .hpx :global(.hpx-l) {
+    position: absolute; left: 0; top: 0; max-width: none; height: auto; opacity: 0; visibility: hidden;
+    transform-origin: 50% 100%; will-change: transform, opacity; pointer-events: none; user-select: none;
+  }
+  .hpx :global(.hpx-sh) {
+    position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; visibility: hidden; will-change: transform, opacity;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, .4) 40%, transparent 70%);
+  }
+  .hpx :global(.hpx-scap) {
+    position: absolute; left: 0; top: 0; display: flex; gap: 14px; align-items: baseline; justify-content: center;
+    font-family: 'Archivo', sans-serif; font-size: 18px; line-height: 1.45; will-change: opacity;
+  }
+  .hpx :global(.hpx-port .hpx-scap) { font-size: 15px; gap: 12px; }
+  .hpx :global(.hpx-scap.hpx-hasst) { align-items: center; gap: 20px; }
+  .hpx :global(.hpx-st) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1 1 auto; min-width: 0; user-select: none; }
+  .hpx :global(.hpx-st > div) { padding: 2px 16px; border-left: 1px solid color-mix(in srgb, currentColor 16%, transparent); min-width: 0; }
+  .hpx :global(.hpx-st > div:first-child) { border-left: 0; padding-left: 0; }
+  .hpx :global(.hpx-st strong) { display: block; font-family: 'Titan One', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.1; letter-spacing: .01em; }
+  .hpx :global(.hpx-st span) { display: block; margin-top: 5px; font-size: 13px; line-height: 1.35; opacity: .62; }
+  .hpx :global(.hpx-port .hpx-scap.hpx-hasst) { gap: 12px; }
+  .hpx :global(.hpx-port .hpx-st > div) { padding: 1px 10px; }
+  .hpx :global(.hpx-port .hpx-st > div:first-child) { padding-left: 0; }
+  .hpx :global(.hpx-port .hpx-st strong) { font-size: 14px; }
+  .hpx :global(.hpx-port .hpx-st span) { font-size: 11.5px; margin-top: 4px; }
+  .hpx :global(.hpx-nonum .hpx-st) { grid-template-columns: repeat(3, auto); justify-content: center; }
+  .hpx :global(.hpx-nonum .hpx-st > div), .hpx :global(.hpx-nonum .hpx-st > div:first-child) { padding: 2px 22px; text-align: center; }
+  .hpx :global(.hpx-nonum .hpx-st strong) { white-space: nowrap; }
+  .hpx :global(.hpx-nonum .hpx-st span) { text-wrap: balance; }
+  .hpx :global(.hpx-port .hpx-nonum .hpx-st > div), .hpx :global(.hpx-port .hpx-nonum .hpx-st > div:first-child) { padding: 1px 7px; }
+  .hpx :global(.hpx-port .hpx-nonum .hpx-st strong) { font-size: 13px; }
+  .hpx :global(.hpx-port .hpx-nonum .hpx-st span) { font-size: 11px; }
+  .hpx :global(.hpx-narrow .hpx-nonum .hpx-st) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hpx :global(.hpx-narrow .hpx-nonum .hpx-st > div), .hpx :global(.hpx-narrow .hpx-nonum .hpx-st > div:first-child) { padding: 1px 5px; }
+  .hpx :global(.hpx-narrow .hpx-nonum .hpx-st strong) { white-space: normal; font-size: 12px; text-wrap: balance; }
+  .hpx :global(.hpx-narrow .hpx-nonum .hpx-st span) { font-size: 10.5px; }
+  .hpx :global(.hpx-fadeb) { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; background: linear-gradient(180deg, transparent, var(--hpxbg)); }
+  .hpx :global(.hpx-fly) { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 4; pointer-events: none; }
+  .hpx :global(.hpx-stage:not(.hpx-on) .hpx-track) { opacity: 0; }
+</style>
+
+<script>
+  import { mountPressLine } from '../scripts/pressline.js';
+  document.querySelectorAll<HTMLElement>('[data-pressline]').forEach((root) => {
+    const stage = root.querySelector<HTMLElement>('[data-stage]');
+    if (stage) mountPressLine(root, stage, { entry: 'fade', font: 'Titan One' });
+  });
+</script>

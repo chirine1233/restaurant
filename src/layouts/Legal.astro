@@ -1,0 +1,65 @@
+---
+// Gabarit des pages légales : colonne centrée de 760px, titre Titan, sections H2 + paragraphes.
+import Base from './Base.astro';
+interface Section { h: string; p: string[] }
+interface Props { title: string; heading: string; intro: string; updated: string; sections: Section[]; description?: string }
+const { title, heading, intro, updated, sections, description } = Astro.props;
+---
+<Base title={title} description={description ?? intro}>
+  <main class="legal">
+    <article class="legal__content">
+      <p class="t-eyebrow">Légal</p>
+      <h1 class="legal__h1">{heading}</h1>
+      <p class="legal__intro">{intro}</p>
+      <p class="t-eyebrow">{updated}</p>
+      <hr class="legal__line" />
+      <div class="legal__body">
+        {sections.map((s) => (
+          <Fragment>
+            <h2>{s.h}</h2>
+            {s.p.map((t) => <p set:html={t} />)}
+          </Fragment>
+        ))}
+      </div>
+    </article>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 170px 40px 130px;
+  }
+  .legal__content { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 760px; }
+  .legal__h1 {
+    font: 400 66px/.9 var(--font-display);
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .legal__intro { max-width: 560px; font: 400 19px/1.5 var(--font-text); color: var(--grey); }
+  .legal__line { width: 100%; height: 1px; margin: 0; border: 0; background: rgba(255, 255, 255, .12); }
+  .legal__body { display: flex; flex-direction: column; }
+  .legal__body h2 {
+    margin-top: 44px;
+    font: 400 26px/.9 var(--font-display);
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .legal__body p { margin-top: 14px; font: 400 17px/1.5 var(--font-text); color: var(--grey); }
+  .legal__body :global(a) { color: var(--cream); text-decoration: underline; text-underline-offset: 3px; transition: color .55s var(--ease); }
+  .legal__body :global(a:hover) { color: var(--yellow); }
+
+  @media (max-width: 1199.98px) {
+    .legal { padding: 150px 40px 110px; }
+    .legal__h1 { font-size: 44.5px; }
+  }
+  @media (max-width: 809.98px) {
+    .legal { padding: 130px 20px 90px; }
+    .legal__h1 { font-size: 37.4px; }
+  }
+</style>

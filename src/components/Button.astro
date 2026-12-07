@@ -1,0 +1,28 @@
+---
+// Bouton à libellé glissant (le libellé monte, sa copie arrive par le bas au survol).
+interface Props {
+  href?: string;
+  variant?: 'hot' | 'dark' | 'ghost' | 'glass' | 'outline-dark';
+  size?: 'md' | 'sm';
+  block?: boolean;
+  class?: string;
+  [key: string]: any;
+}
+const { href, variant = 'hot', size = 'md', block = false, class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const external = href && /^https?:/.test(href);
+const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--block', cls].filter(Boolean).join(' ');
+const text = size === 'sm' ? 't-btn-sm' : 't-btn';
+const label = await Astro.slots.render('default');
+---
+<Tag
+  class={classes}
+  href={href}
+  type={href ? undefined : 'button'}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  {...rest}
+>
+  <span class={`btn__label ${text}`} set:html={label} />
+  <span class={`btn__copy ${text}`} aria-hidden="true" set:html={label} />
+</Tag>

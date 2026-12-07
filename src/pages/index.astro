@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import PressLine from '../components/PressLine.astro';
+import Menu from '../components/Menu.astro';
+import Tray from '../components/Tray.astro';
+import Locations from '../components/Locations.astro';
+import Guests from '../components/Guests.astro';
+import Faq from '../components/Faq.astro';
+import Pickup from '../components/Pickup.astro';
+---
+<Base
+  title="Le 7e art · Burgers, pizzas & desserts à Bobigny"
+  description="Le 7e art, fast-food au 12 avenue Karl Marx à Bobigny : burgers smashés, pizzas, ice tea, thé hibiscus, tiramisu, marbré et fondant. Sur place ou à emporter."
+>
+  <main class="home">
+    <Hero />
+    <Marquee />
+    <PressLine />
+    <Menu />
+    <Tray />
+    <Locations />
+    <Guests />
+    <Faq />
+    <Pickup />
+  </main>
+</Base>
+
+<style>
+  .home { display: contents; }
+</style>
+
+<script>
+  import { initSliders } from '../scripts/slider';
+  initSliders();
+</script>

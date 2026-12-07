@@ -1,0 +1,24 @@
+---
+// Mentions légales : les champs entre crochets sont à compléter avec les informations officielles
+// de l'entreprise (extrait Kbis / avis de situation SIRENE).
+import Legal from '../../layouts/Legal.astro';
+import { brand } from '../../data/site';
+const contact = [
+  brand.phone && `Téléphone : <a href="${brand.phoneHref}">${brand.phone}</a>`,
+  brand.email && `E-mail : <a href="mailto:${brand.email}">${brand.email}</a>`,
+].filter(Boolean).join(' · ');
+const sections = [
+  { h: 'Éditeur du site', p: ['Le 7e art, [forme juridique et capital à compléter].', `Adresse : ${brand.fullAddress}.`, 'SIRET : [à compléter] · TVA intracommunautaire : [à compléter].', ...(contact ? [contact] : [])] },
+  { h: 'Directeur de la publication', p: ['[Nom et prénom à compléter].'] },
+  { h: 'Hébergement', p: ['Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis — cloudflare.com.'] },
+  { h: 'Propriété intellectuelle', p: ['L’ensemble des contenus de ce site (textes, logo, photographies, illustrations) est la propriété de Le 7e art ou de leurs auteurs respectifs. Toute reproduction, même partielle, sans autorisation écrite préalable est interdite.'] },
+  { h: 'Données personnelles', p: ['Voir notre <a href="/legal/privacy/">politique de confidentialité</a>.'] },
+];
+---
+<Legal
+  title="Mentions légales · Le 7e art"
+  heading="Mentions légales"
+  intro="Les informations sur l’éditeur et l’hébergeur de ce site."
+  updated="Dernière mise à jour : 6 décembre 2026"
+  sections={sections}
+/>

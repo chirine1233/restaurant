@@ -1,0 +1,29 @@
+---
+// Titre de section révélé mot par mot (chaque mot monte de 60px, décalage de 70 ms).
+interface Props {
+  parts: string[]; // [début, accent]
+  tag?: 'h1' | 'h2' | 'h3';
+  class?: string;
+  accentClass?: string;
+  threshold?: number;
+  br?: boolean; // retour à la ligne forcé entre les deux parties
+}
+const { parts, tag: Tag = 'h2', class: cls = 't-h2', accentClass = 'accent', threshold, br = false } = Astro.props;
+let n = 0;
+const groups = parts.map((p, gi) => ({
+  accent: gi === 1,
+  words: p.split(/\s+/).filter(Boolean).map((w) => ({ w, d: (0.05 + n++ * 0.07).toFixed(2) })),
+}));
+---
+<Tag class={cls} data-wr data-wr-t={threshold}>
+  {groups.map((g, gi) => (
+    <Fragment>
+      {gi > 0 && (br ? <br /> : ' ')}
+      <span class={g.accent ? accentClass : undefined}>
+        {g.words.map((x, i) => (
+          <Fragment>{i > 0 && ' '}<span class="wr-w" style={`--wd:${x.d}s`}>{x.w}</span></Fragment>
+        ))}
+      </span>
+    </Fragment>
+  ))}
+</Tag>

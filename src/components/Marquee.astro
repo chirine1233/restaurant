@@ -1,0 +1,110 @@
+---
+import { marquee } from '../data/site';
+import { marqueeMark } from '../data/icons';
+---
+<div class="marquee" data-marquee>
+  <div class="marquee__track">
+    <ul class="marquee__list" data-marquee-list>
+      {marquee.map((w) => (
+        <Fragment>
+          <li class="marquee__word">{w}</li>
+          <li class="marquee__mark" aria-hidden="true" set:html={marqueeMark} />
+        </Fragment>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 18px 0;
+    background: var(--yellow);
+    overflow: clip;
+    transform: translateY(-22px) rotate(-1.2deg) scale(1.02);
+    animation: mq-in .9s var(--ease) .9s both;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @keyframes mq-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(-22px) rotate(-1.2deg) scale(1.02); }
+  }
+  .marquee__track { display: flex; align-items: center; width: 100%; overflow: clip; }
+  .marquee__list {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding-right: 34px;
+    flex: none;
+    will-change: transform;
+  }
+  .marquee__word {
+    flex: none;
+    white-space: pre;
+    font: 400 27.6px/1 var(--font-display);
+    text-transform: uppercase;
+    color: var(--bg);
+  }
+  .marquee__mark { flex: none; width: 26px; height: 20px; }
+  .marquee__mark :global(svg) { display: block; width: 100%; height: 100%; }
+  @media (max-width: 1199.98px) {
+    .marquee__word { font-size: 20px; }
+    .marquee__mark { width: 19px; height: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { animation: none; }
+  }
+</style>
+
+<script>
+  // Défilement continu vers la gauche à 70 px/s (comme le « Ticker » d'origine).
+  document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.marquee__track')!;
+    const list = root.querySelector<HTMLElement>('[data-marquee-list]')!;
+    const base = Array.from(list.children);
+    const clones: HTMLElement[] = [];
+    let width = 0;
+    const fill = () => {
+      clones.forEach((c) => c.remove());
+      clones.length = 0;
+      width = list.getBoundingClientRect().width;
+      if (!width) return;
+      const copies = Math.ceil((track.clientWidth * 2) / width) + 1;
+      for (let i = 0; i < copies; i++) {
+        const c = list.cloneNode(true) as HTMLElement;
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('data-marquee-list');
+        track.appendChild(c);
+        clones.push(c);
+      }
+    };
+    fill();
+    document.fonts?.ready.then(fill);
+    addEventListener('resize', fill);
+    void base;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Point de départ : l'original affiche la piste décalée de ~289px au chargement
+    let x = -289;
+    let last = performance.now();
+    let visible = true;
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(root);
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (visible && width) {
+        x -= 70 * dt;
+        if (x <= -width) x += width;
+        const t = `translate3d(${x.toFixed(2)}px,0,0)`;
+        list.style.transform = t;
+        clones.forEach((c) => (c.style.transform = t));
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+</script>

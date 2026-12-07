@@ -1,0 +1,268 @@
+---
+import Button from './Button.astro';
+import { nav, brand, ORDER_URL, orderLabel } from '../data/site';
+import { pressMark } from '../data/icons';
+---
+<header class="nav" data-nav>
+  <div class="nav__bg" aria-hidden="true"></div>
+  <div class="nav__bar">
+    <a class="nav__logo" href="/" aria-label={`${brand.name} — accueil`}>
+      <span class="nav__mark" set:html={pressMark} />
+      <span class="nav__word">{brand.name}</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Navigation principale">
+      {nav.map((l) => <a class="nav__link t-nav" href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav__actions">
+      {ORDER_URL && (
+        <Button href={ORDER_URL} variant="hot" size="sm" class="nav__order">{orderLabel}</Button>
+      )}
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Ouvrir le menu" data-nav-toggle>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__sheet" id="nav-sheet" data-sheet="closed" hidden>
+    <nav class="nav__sheet-links" aria-label="Navigation mobile">
+      {nav.map((l) => <a class="nav__sheet-link" href={l.href} data-sheet-item>{l.label}</a>)}
+    </nav>
+    {ORDER_URL && (
+      <div class="nav__sheet-cta" data-sheet-item style="--i: 6">
+        <Button href={ORDER_URL} variant="hot" block>{orderLabel}</Button>
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    height: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .nav__bg {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(11, 12, 14, .86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transition: opacity .5s var(--ease);
+    pointer-events: none;
+  }
+  .nav.is-scrolled .nav__bg { opacity: 1; }
+  .nav__bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1280px;
+    height: 76px;
+    padding: 0 40px;
+  }
+  .nav__logo { display: flex; align-items: center; gap: 12px; }
+  .nav__mark { display: block; width: 43px; height: 30px; flex: none; }
+  .nav__mark :global(svg) { display: block; width: 100%; height: 100%; }
+  .nav__word {
+    font: 700 17px/1 var(--font-logo);
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    white-space: pre;
+  }
+  .nav__links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: 999px;
+    white-space: pre;
+    background-color: rgba(255, 255, 255, 0);
+    transition: background-color .55s var(--ease);
+  }
+  .nav__link:hover { background-color: rgba(255, 255, 255, .08); }
+  .nav__actions { display: flex; align-items: center; gap: 10px; }
+  .nav__menu {
+    display: none;
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .2);
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .nav__menu span {
+    position: absolute;
+    left: calc(50% - 9px);
+    top: calc(50% - 1px);
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cream);
+    pointer-events: none;
+    translate: 0 -4px;
+    rotate: 0deg;
+    transition: rotate .26s cubic-bezier(.65, 0, .35, 1), translate .34s var(--ease) .18s;
+  }
+  .nav__menu span + span { translate: 0 4px; }
+  .nav__menu[aria-expanded='true'] span {
+    translate: 0 0;
+    rotate: 45deg;
+    transition: translate .22s cubic-bezier(.65, 0, .35, 1), rotate .42s var(--ease) .16s;
+  }
+  .nav__menu[aria-expanded='true'] span + span { rotate: -45deg; }
+
+  /* Feuille de menu mobile */
+  .nav__sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: 9;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 104px 20px 86px;
+    background: var(--bg);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path .62s var(--ease);
+  }
+  .nav__sheet[hidden] { display: none; }
+  .nav__sheet[data-sheet='open'] { clip-path: inset(0 0 0 0); }
+  .nav__sheet[data-sheet='closing'] { clip-path: inset(0 0 100% 0); transition: clip-path .44s cubic-bezier(.65, 0, .35, 1) .1s; }
+  .nav__sheet-links { display: flex; flex-direction: column; width: 100%; }
+  .nav__sheet-link {
+    display: flex;
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    font: 400 40px/1 var(--font-display);
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .nav__sheet-cta { width: 100%; }
+  [data-sheet-item] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity .2s ease, transform .3s ease;
+    will-change: opacity, transform;
+  }
+  [data-sheet='open'] [data-sheet-item] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition: opacity .55s var(--ease), transform .75s var(--ease);
+    transition-delay: calc(.12s + var(--i, 0) * .055s);
+  }
+  [data-sheet='open'] .nav__sheet-cta { transition-delay: .42s; }
+  [data-sheet='closing'] [data-sheet-item] {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+    transition: opacity .22s ease, transform .3s ease;
+    transition-delay: 0s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav__sheet { clip-path: none !important; opacity: 0; transition: opacity .25s linear; }
+    .nav__sheet[data-sheet='open'] { opacity: 1; }
+    [data-sheet-item] { transform: none !important; transition: opacity .2s linear !important; }
+  }
+
+  @media (max-width: 1199.98px) {
+    .nav, .nav__bar { height: 64px; }
+    .nav__bar { padding: 0 20px; }
+    .nav__links { display: none; }
+    .nav__menu { display: block; }
+  }
+  @media (max-width: 809.98px) {
+    .nav__actions :global(.nav__order) { display: none; }
+  }
+  @media (min-width: 1200px) {
+    .nav__sheet { display: none !important; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const toggle = nav.querySelector<HTMLButtonElement>('[data-nav-toggle]')!;
+    const sheet = nav.querySelector<HTMLElement>('.nav__sheet')!;
+    sheet.querySelectorAll<HTMLElement>('.nav__sheet-link').forEach((el, i) => el.style.setProperty('--i', String(i)));
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let phase: 'closed' | 'open' | 'closing' = 'closed';
+    let timer = 0;
+    const root = document.documentElement;
+
+    const lock = () => {
+      if (window.innerWidth > root.clientWidth) root.style.setProperty('scrollbar-gutter', 'stable');
+      root.style.overflow = 'hidden';
+    };
+    const unlock = () => {
+      root.style.overflow = '';
+      root.style.removeProperty('scrollbar-gutter');
+    };
+    const open = () => {
+      clearTimeout(timer);
+      phase = 'open';
+      sheet.hidden = false;
+      sheet.dataset.sheet = 'start';
+      lock();
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Fermer le menu');
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (phase === 'open') sheet.dataset.sheet = 'open'; }));
+    };
+    const close = (after?: () => void) => {
+      if (phase !== 'open') return;
+      phase = 'closing';
+      sheet.dataset.sheet = 'closing';
+      unlock();
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Ouvrir le menu');
+      timer = window.setTimeout(() => {
+        phase = 'closed';
+        sheet.hidden = true;
+        sheet.dataset.sheet = 'closed';
+        after?.();
+      }, reduced ? 200 : 540);
+    };
+    toggle.addEventListener('click', () => (phase === 'open' ? close() : phase === 'closed' && open()));
+    sheet.querySelectorAll<HTMLAnchorElement>('a').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href') || '';
+        const hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
+        const target = hash && location.pathname === '/' ? document.querySelector(hash) : null;
+        if (!target) { close(); return; }
+        e.preventDefault();
+        close(() => target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }));
+      }),
+    );
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    matchMedia('(min-width: 1200px)').addEventListener('change', (m) => { if (m.matches) close(); });
+  }
+</script>

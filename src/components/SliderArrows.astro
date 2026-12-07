@@ -1,0 +1,40 @@
+---
+// Paire de flèches rondes des carrousels. Au survol : fond jaune, chevron sombre.
+import { chevronPrev, chevronNext } from '../data/icons';
+interface Props { prev: string; next: string }
+const { prev, next } = Astro.props;
+---
+<div class="arrows">
+  <button class="arrow" type="button" aria-label={prev} data-prev>
+    <span class="arrow__ico" set:html={chevronPrev('#F5F2EA')} />
+    <span class="arrow__ico arrow__ico--dark" set:html={chevronPrev('#0B0C0E')} />
+  </button>
+  <button class="arrow" type="button" aria-label={next} data-next>
+    <span class="arrow__ico" set:html={chevronNext('#F5F2EA')} />
+    <span class="arrow__ico arrow__ico--dark" set:html={chevronNext('#0B0C0E')} />
+  </button>
+</div>
+
+<style>
+  .arrows { display: flex; align-items: center; gap: 10px; }
+  .arrow {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    background-color: var(--card-2);
+    transition: background-color .4s var(--ease), opacity .4s var(--ease);
+  }
+  .arrow[data-off] { opacity: .3; pointer-events: none; }
+  .arrow__ico { display: block; width: 20px; height: 20px; transition: opacity .4s var(--ease); }
+  .arrow__ico :global(svg) { display: block; width: 100%; height: 100%; }
+  .arrow__ico--dark { position: absolute; left: 17px; top: 17px; opacity: 0; }
+  @media (hover: hover) {
+    .arrow:hover { background-color: var(--yellow); }
+    .arrow:hover .arrow__ico { opacity: 0; }
+    .arrow:hover .arrow__ico--dark { opacity: 1; }
+  }
+</style>

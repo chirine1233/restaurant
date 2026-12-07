@@ -1,0 +1,17 @@
+{
+  "name": "hotpress",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hotpress – site vitrine (reconstruction Astro du template, sans aucune dépendance Framer)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5"
+  }
+}

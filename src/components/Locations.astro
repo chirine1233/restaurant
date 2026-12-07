@@ -1,0 +1,103 @@
+---
+import Heading from './Heading.astro';
+import Button from './Button.astro';
+import SliderArrows from './SliderArrows.astro';
+import { locations } from '../data/site';
+---
+<section class="sect" id="locations" data-slider>
+  <div class="sect__header">
+    <Heading parts={locations.heading} />
+    <div class="sect__row">
+      <div class="sect__stat" data-lp>
+        <p class="sect__big" data-count>{locations.count}</p>
+        <div class="sect__lines">
+          <p class="sect__line">{locations.line}</p>
+          <p class="sect__note">{locations.note}</p>
+        </div>
+      </div>
+      <div data-lp><SliderArrows prev="Cartes précédentes" next="Cartes suivantes" /></div>
+    </div>
+  </div>
+
+  <div class="slider-list" data-slider-list>
+    {locations.items.map((k) => (
+      <article class="loc" data-card>
+        <div class="loc__photo">
+          <img src={`/img/${k.img}.jpg`} alt="" loading="lazy" decoding="async" />
+          <span class="loc__badge"><span class="loc__dot" aria-hidden="true"></span>{k.badge}</span>
+        </div>
+        <div class="loc__body">
+          <h3 class="loc__name">{k.name}</h3>
+          <dl class="loc__facts">
+            {k.facts.map((f) => <div class="loc__fact"><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          </dl>
+          <div class="loc__cta">
+            <Button href={k.cta.href} variant="ghost" class="loc__btn">{k.cta.label}</Button>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .loc {
+    display: flex;
+    flex-direction: column;
+    width: 551px;
+    border-radius: 18px;
+    background: var(--card);
+    overflow: clip;
+  }
+  .loc__photo { position: relative; height: 344px; overflow: clip; }
+  .loc__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease);
+  }
+  .loc:hover .loc__photo img { transform: scale(1.07); }
+  .loc__badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(11, 12, 14, .78);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font: 600 14px/1 var(--font-text);
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .loc__dot { width: 8px; height: 8px; border-radius: 999px; background: var(--green); flex: none; }
+  .loc__body { display: flex; flex-direction: column; gap: 18px; padding: 26px 28px 28px; }
+  .loc__name { font: 400 44px/.9 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; color: var(--cream); }
+  .loc__facts { display: flex; justify-content: space-between; margin: 0; padding-top: 20px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1); }
+  .loc__fact { display: flex; flex-direction: column; gap: 4px; }
+  .loc__fact dt { font: 400 16px/1.5 var(--font-text); color: var(--muted); }
+  .loc__fact dd { margin: 0; font: 600 16px/1.5 var(--font-text); color: var(--cream); white-space: nowrap; }
+  .loc__cta { display: flex; }
+  .loc__cta :global(.loc__btn) { --btn-h: 48px; }
+
+  @media (max-width: 1199.98px) {
+    .loc { width: 501px; border-radius: 16px; }
+    .loc__photo { height: 313px; }
+    .loc__body { padding: 22px 20px 24px; }
+    .loc__facts { flex-direction: column; gap: 6px; }
+    .loc__fact { flex-direction: row; align-items: center; gap: 14px; }
+    .loc__fact dt { width: 60px; flex: none; font-size: 15px; }
+    .loc__fact dd { font-size: 15px; }
+  }
+  @media (max-width: 809.98px) {
+    .loc { width: 272px; }
+    .loc__photo { height: 193px; }
+    .loc__name { font-size: 32px; }
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import Heading from './Heading.astro';
+import SliderArrows from './SliderArrows.astro';
+import { guests } from '../data/site';
+import { star } from '../data/icons';
+---
+<section class="sect" id="guests" data-slider>
+  <div class="sect__header">
+    <Heading parts={guests.heading} />
+    <div class="sect__row">
+      <div class="sect__stat" data-lp>
+        <p class="sect__big">{guests.big}</p>
+        <div class="sect__lines">
+          <div class="score__stars" data-stars aria-hidden="true">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <span class="score__star" style={`--si:${i}`}>
+                <span class="score__empty" set:html={star} />
+                <span class="score__fill" set:html={star} />
+              </span>
+            ))}
+          </div>
+          <a class="sect__note score__link" href={guests.reviewUrl} target="_blank" rel="noopener">{guests.text}</a>
+        </div>
+      </div>
+      <div data-lp><SliderArrows prev="Scènes précédentes" next="Scènes suivantes" /></div>
+    </div>
+  </div>
+
+  <div class="slider-list slider-list--guests" data-slider-list>
+    {guests.scenes.map((q, i) => (
+      <figure class="rev" data-card>
+        <img
+          class:list={['rev__photo', { 'rev__photo--mirror': i % 2 === 1 }]}
+          src={`/img/guest-${i + 1}.jpg`}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="rev__shade" aria-hidden="true"></span>
+        <figcaption class="rev__quote">
+          <span class="rev__scene">Scène {String(i + 1).padStart(2, '0')}</span>
+          <p class="rev__text">{q}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .score__stars { display: flex; align-items: center; gap: 3px; }
+  .score__star { position: relative; width: 20px; height: 20px; }
+  .score__star > span { position: absolute; inset: 0; }
+  .score__star :global(svg) { display: block; width: 100%; height: 100%; }
+  .score__empty { fill: rgba(255, 255, 255, .16); }
+  .score__fill { fill: var(--yellow); }
+  .score__stars[data-s] .score__fill { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  .score__stars[data-s='in'] .score__fill {
+    opacity: 1;
+    transform: none;
+    transition: opacity .55s cubic-bezier(.34, 1.56, .64, 1), transform .55s cubic-bezier(.34, 1.56, .64, 1);
+    transition-delay: calc(.5s + var(--si) * .09s);
+  }
+
+  .slider-list--guests { gap: 16px; }
+  .rev {
+    position: relative;
+    width: 268px;
+    height: 384px;
+    border-radius: 18px;
+    background: var(--card);
+    overflow: clip;
+  }
+  .rev::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .rev__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rev__photo--mirror { transform: scaleX(-1); }
+  .rev__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(11, 12, 14, 0) 45%, rgba(11, 12, 14, .72) 100%);
+  }
+  .rev__quote {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .rev__scene { font: 600 13px/17px var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); }
+  .score__link { text-decoration: underline; text-decoration-color: rgba(176, 179, 184, .4); text-underline-offset: 3px; transition: color .55s var(--ease), text-decoration-color .55s var(--ease); }
+  .score__link:hover { color: var(--yellow); text-decoration-color: var(--yellow); }
+  .rev__text { font: 700 18px/1.25 var(--font-text); letter-spacing: .01em; color: var(--cream); text-wrap: balance; }
+
+  @media (max-width: 1199.98px) {
+    .rev { width: 284px; height: 407px; border-radius: 16px; }
+  }
+  @media (max-width: 809.98px) {
+    .rev { width: 259px; height: 371px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .score__stars .score__fill { opacity: 1 !important; transform: none !important; transition: none !important; }
+  }
+</style>

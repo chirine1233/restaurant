@@ -1,0 +1,120 @@
+---
+import Heading from './Heading.astro';
+import Button from './Button.astro';
+import { pickup } from '../data/site';
+---
+<section class="pick" id="order">
+  <div class="pick__card">
+    <div class="pick__copy">
+      <Heading parts={pickup.heading} accentClass="" br class="t-h2 pick__h" />
+      <p class="pick__text" data-rv data-rv-y="16" data-rv-delay="0.2">{pickup.text}</p>
+      <div class="pick__btns" data-rv data-rv-y="16" data-rv-delay="0.28">
+        <Button href="/#locations" variant="outline-dark" class="pick__btn">{pickup.cta}</Button>
+      </div>
+      <div class="pick__ways pick__ways--phone">
+        {pickup.ways.map((w, i) => (
+          <div class="pick__way" data-rv data-rv-y="16" data-rv-t="0.3" data-rv-delay={(0.3 + i * 0.08).toFixed(2)}>
+            <h3 class="pick__wn">{w.name}</h3>
+            <p class="pick__wt">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="pick__side">
+      <div class="pick__visual" data-rv data-rv-y="24" data-rv-s="0.94" data-rv-dur="1.1" data-rv-delay="0.15" data-rv-t="0.3">
+        <span class="pick__shadow" aria-hidden="true"></span>
+        <img class="pick__box" src="/img/pickup-box.webp" alt={pickup.boxAlt} width="560" height="334" loading="lazy" decoding="async" />
+      </div>
+      <div class="pick__ways pick__ways--wide">
+        {pickup.ways.map((w, i) => (
+          <div class="pick__way" data-rv data-rv-y="16" data-rv-t="0.3" data-rv-delay={(0.3 + i * 0.08).toFixed(2)}>
+            <h3 class="pick__wn">{w.name}</h3>
+            <p class="pick__wt">{w.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 124px 40px 132px;
+    scroll-margin-top: 96px;
+  }
+  .pick__card {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 56px;
+    border-radius: 28px;
+    background: var(--yellow);
+    color: var(--bg);
+  }
+  .pick__copy { display: flex; flex-direction: column; justify-content: center; gap: 20px; flex: 1; min-width: 0; }
+  .pick__copy :global(.pick__h) { color: var(--bg); }
+  .pick__text { max-width: 440px; text-wrap: balance; font: 400 19px/1.5 var(--font-text); color: rgba(11, 12, 14, .82); }
+  .pick__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 8px; }
+  .pick__side { display: flex; flex-direction: column; align-items: center; gap: 26px; width: 47%; flex: none; }
+  .pick__visual { position: relative; width: 100%; height: 178px; }
+  .pick__shadow {
+    position: absolute;
+    bottom: -16px;
+    left: calc(50% - 230px);
+    width: 460px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(11, 12, 14, .5);
+    filter: blur(16px);
+    opacity: .55;
+    animation: pick-shadow 3.4s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  }
+  .pick__box {
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 280px);
+    width: 560px;
+    height: 334px;
+    pointer-events: none;
+    animation: pick-float 3.4s cubic-bezier(.45, 0, .55, 1) infinite alternate;
+  }
+  @keyframes pick-shadow { to { opacity: .209; transform: scale(.92); } }
+  @keyframes pick-float { to { transform: translateY(-12px); } }
+  .pick__ways { display: flex; flex-direction: column; width: 100%; }
+  .pick__ways--phone { display: none; }
+  .pick__way { display: flex; align-items: center; gap: 16px; padding: 15px 0; box-shadow: inset 0 1.5px 0 rgba(11, 12, 14, .18); }
+  .pick__way:last-child { box-shadow: inset 0 1.5px 0 rgba(11, 12, 14, .18), inset 0 -1.5px 0 rgba(11, 12, 14, .18); }
+  .pick__wn { width: 136px; flex: none; white-space: nowrap; font: 400 21px/1 var(--font-display); color: var(--bg); }
+  .pick__wt { flex: 1; font: 400 17px/1.5 var(--font-text); color: rgba(11, 12, 14, .82); }
+
+  @media (max-width: 1199.98px) {
+    .pick { padding: 96px 20px 84px; scroll-margin-top: 80px; }
+    .pick__card { gap: 28px; padding: 36px; }
+    .pick__side { width: 48%; gap: 22px; }
+    .pick__visual { height: 130px; }
+    .pick__shadow { left: calc(50% - 160px); width: 320px; height: 34px; }
+    .pick__box { left: calc(50% - 200px); width: 400px; height: 238px; }
+  }
+  @media (max-width: 809.98px) {
+    .pick { padding: 51px 20px 84px; }
+    .pick__card { flex-direction: column; align-items: stretch; gap: 22px; padding: 22px 22px 28px; }
+    .pick__side { order: -1; width: 100%; }
+    .pick__visual { height: 124px; }
+    .pick__shadow { left: calc(50% - 125px); width: 250px; height: 28px; }
+    .pick__box { left: calc(50% - 155px); width: 310px; height: 185px; }
+    .pick__ways--wide { display: none; }
+    .pick__ways--phone { display: flex; padding-top: 10px; }
+    .pick__btns { flex-direction: column; align-items: stretch; }
+    .pick__btns :global(.pick__btn) { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pick__shadow, .pick__box { animation: none; }
+  }
+</style>

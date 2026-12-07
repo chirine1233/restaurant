@@ -1,0 +1,19 @@
+---
+import Legal from '../../layouts/Legal.astro';
+const sections = [
+  { h: 'Objet du site', p: ['Ce site présente le restaurant Le 7e art, sa carte et ses informations pratiques. Les commandes se font au restaurant.'] },
+  { h: 'Prix', p: ['Les prix affichés sont indicatifs et s’entendent toutes taxes comprises. Seuls les prix affichés au restaurant le jour de votre commande font foi.'] },
+  { h: 'Photos et illustrations', p: ['Les photos et illustrations des produits sont non contractuelles. La présentation des plats peut varier selon les arrivages et la préparation.'] },
+  { h: 'Disponibilité', p: ['Certains produits peuvent être temporairement indisponibles. La carte peut évoluer sans préavis.'] },
+  { h: 'Allergènes', p: ['Nos plats peuvent contenir ou avoir été en contact avec des allergènes (gluten, lait, œuf, soja, moutarde, sésame, fruits à coque…). Demandez la liste des allergènes au comptoir avant de commander.'] },
+  { h: 'Propriété intellectuelle', p: ['Les textes, logos et visuels de ce site appartiennent à Le 7e art ou à leurs auteurs respectifs. Toute reproduction sans autorisation est interdite.'] },
+  { h: 'Évolution des conditions', p: ['Nous pouvons mettre à jour ces conditions à tout moment. La version applicable est celle publiée sur cette page.'] },
+];
+---
+<Legal
+  title="Conditions · Le 7e art"
+  heading="Conditions"
+  intro="Les règles d’utilisation de ce site et des informations qu’il présente."
+  updated="Dernière mise à jour : 6 décembre 2026"
+  sections={sections}
+/>

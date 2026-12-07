@@ -1,0 +1,238 @@
+---
+import { footer, brand } from '../data/site';
+import { social } from '../data/icons';
+
+// Grand logo animé du pied de page : un burger qui s'empile au milieu du nom.
+// Le 7e art : le burger s'empile entre « LE 7E » et « ART » (espaces insécables pour garder l'air autour).
+const before = 'Le\u00a07e\u00a0';
+const after = '\u00a0art';
+const fontSize = (100 / (((before + after).length + 1.6) * 0.675)).toFixed(3) + 'cqw';
+const H_EM = 1.08; // largeur du « O » en em
+const O_EM = 0.86; // hauteur du « O » en em
+const layers = [
+  { src: '/img/stack-heel.webp', w: 0.86, b: 0, a: 828 / (224 * 1.12), r: '0deg' },
+  { src: '/img/stack-patty-a.webp', w: 1, b: 0.125, a: 896 / 207, r: '-3deg' },
+  { src: '/img/stack-patty-b.webp', w: 1, b: 0.25, a: 902 / 210, r: '3deg' },
+  { src: '/img/stack-sauce.webp', w: 0.76, b: 0.385, a: 837 / 172, r: '-3deg' },
+  { src: '/img/stack-crown.webp', w: 0.88, b: 0.445, a: 849 / 331.2, r: '2deg' },
+];
+let i = 0;
+const letters = (s: string) => s.split('').map((c) => ({ c, i: i++ }));
+const beforeL = letters(before);
+const afterL = letters(after);
+---
+<footer class="footer">
+  <div class="footer__wm-wrap">
+    <div class="hpwm" data-wordmark>
+      <div class="hpwm-row" role="img" aria-label={brand.name} style={`font-size:${fontSize}`}>
+        {beforeL.map((l) => <span class="hpwm-l" style={`--i:${l.i}`} aria-hidden="true">{l.c}</span>)}
+        <span class="hpwm-o" aria-hidden="true">
+          {layers.map((y, k) => (
+            <span
+              class="hpwm-y"
+              style={`width:${y.w * 100}%;bottom:${((y.b * H_EM) / O_EM) * 100}%;--k:${k};--n:${layers.length - 1 - k};--r:${y.r}`}
+            >
+              <span class="hpwm-n">
+                <span class="hpwm-d">
+                  <img src={y.src} alt="" draggable="false" loading="lazy" decoding="async" style={`aspect-ratio:${y.a}`} />
+                </span>
+              </span>
+            </span>
+          ))}
+        </span>
+        {afterL.map((l) => <span class="hpwm-l" style={`--i:${l.i}`} aria-hidden="true">{l.c}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__content">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <p class="t-body">{footer.text}</p>
+        {footer.social.some((s) => s.href) && (
+          <div class="footer__social">
+            {footer.social.filter((s) => s.href).map((s) => (
+              <a class="footer__chip" href={s.href} target="_blank" rel="noopener" aria-label={s.label} set:html={social[s.icon]} />
+            ))}
+          </div>
+        )}
+      </div>
+      {footer.columns.map((col) => (
+        <nav class="footer__col" aria-label={col.title}>
+          <h3 class="footer__h">{col.title}</h3>
+          {col.links.map((l) => <a class="footer__link" href={l.href} {...(/^https?:/.test(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <div class="footer__legal">
+      <p>{footer.copyright}</p>
+      <div class="footer__legal-links">
+        {footer.legal.map((l) => <a href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    padding: 20px 0 110px;
+    overflow: clip;
+  }
+  .footer__wm-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 1920px;
+    padding: 0 40px;
+  }
+  .footer__content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 1280px;
+    padding: 0 40px;
+  }
+  .footer__cols {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    padding-bottom: 56px;
+    border-bottom: 1px solid #ffffff1a;
+  }
+  .footer__brand { display: flex; flex-direction: column; gap: 22px; width: 300px; }
+  .footer__social { display: flex; align-items: center; gap: 10px; }
+  .footer__chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--card-2);
+    fill: var(--grey);
+    transition: background-color .55s var(--ease), fill .55s var(--ease);
+  }
+  .footer__chip :global(svg) { width: 18px; height: 18px; }
+  .footer__chip:hover { background: var(--yellow); fill: var(--bg); }
+  .footer__col { display: flex; flex-direction: column; gap: 10px; }
+  .footer__h {
+    padding-bottom: 6px;
+    font: 600 13px/1.5 var(--font-text);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: pre;
+  }
+  .footer__link {
+    font: 400 17px/1.5 var(--font-text);
+    color: var(--cream);
+    white-space: nowrap;
+    transition: color .55s var(--ease);
+  }
+  .footer__link:hover { color: var(--yellow); }
+  .footer__legal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font: 400 14px/1.5 var(--font-text);
+    color: var(--muted);
+  }
+  .footer__legal-links { display: flex; align-items: center; gap: 28px; }
+  .footer__legal-links a { transition: color .55s var(--ease); }
+  .footer__legal-links a:hover { color: var(--yellow); }
+
+  @media (max-width: 1199.98px) {
+    .footer__wm-wrap { padding: 0 22px; }
+    .footer__content { padding: 0 20px; }
+    .footer__cols { flex-wrap: wrap; justify-content: flex-start; gap: 40px; }
+    .footer__brand { width: 100%; }
+    .footer__col { width: 162px; }
+    .footer__legal { flex-direction: column; align-items: flex-start; gap: 10px; }
+  }
+  @media (max-width: 809.98px) {
+    .footer__wm-wrap { padding: 0 20px; }
+    .footer__col { width: 155px; }
+  }
+
+  /* Logo animé */
+  .hpwm { width: 100%; container-type: inline-size; }
+  .hpwm-row {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--yellow);
+    line-height: .86;
+    padding-top: .1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-align: center;
+    letter-spacing: 0;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .hpwm-l { display: inline-block; will-change: transform, opacity; }
+  .hpwm-o {
+    position: relative;
+    display: inline-block;
+    width: 1.08em;
+    height: .86em;
+    vertical-align: -.12em;
+    margin: 0 -.045em;
+    filter: saturate(1.14) drop-shadow(0 .05em .06em rgba(0, 0, 0, .5));
+  }
+  .hpwm-y { position: absolute; left: 50%; display: block; transform: translateX(-50%); }
+  .hpwm-d, .hpwm-n { display: block; transform-origin: 50% 100%; }
+  .hpwm-y img { display: block; width: 100%; height: auto; pointer-events: none; }
+  .hpwm[data-s='prep'] .hpwm-l,
+  .hpwm[data-s='prep'] .hpwm-d { opacity: 0; }
+  .hpwm[data-s='in'] .hpwm-l { animation: hpwm-rise .9s var(--ease) both; animation-delay: calc(var(--i) * 55ms); }
+  .hpwm[data-s='in'] .hpwm-d { animation: hpwm-drop .42s linear both; animation-delay: calc(180ms + var(--k) * 135ms); }
+  .hpwm[data-s='in'] .hpwm-n {
+    animation: hpwm-nudge 135ms cubic-bezier(.3, 0, .5, 1) both;
+    animation-delay: calc(180ms + 252ms + (var(--k) + 1) * 135ms);
+    animation-iteration-count: var(--n);
+  }
+  @keyframes hpwm-rise {
+    from { opacity: 0; transform: translateY(.32em); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes hpwm-drop {
+    0% { opacity: 0; transform: translateY(-.34em) rotate(var(--r)); animation-timing-function: cubic-bezier(.45, 0, .9, .55); }
+    22% { opacity: 1; }
+    60% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1.05, .84); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+    80% { transform: translateY(-.012em) scale(.985, 1.05); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes hpwm-nudge {
+    0%, 100% { transform: none; }
+    45% { transform: translateY(.012em) scale(1.012, .955); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hpwm .hpwm-l, .hpwm .hpwm-d, .hpwm .hpwm-n { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+</style>
+
+<script>
+  // Rejoue l'animation du logo à chaque fois qu'il revient à l'écran (seuil 60 %).
+  document.querySelectorAll<HTMLElement>('[data-wordmark]').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const r = el.getBoundingClientRect();
+    if (!(r.bottom > 0 && r.top < innerHeight)) el.dataset.s = 'prep';
+    new IntersectionObserver(
+      (entries) => {
+        const e = entries[entries.length - 1];
+        if (e.intersectionRatio >= 0.6) { if (el.dataset.s === 'prep') el.dataset.s = 'in'; }
+        else if (!e.isIntersecting) el.dataset.s = 'prep';
+      },
+      { threshold: [0, 0.6] },
+    ).observe(el);
+  });
+</script>
