@@ -72,7 +72,7 @@ const layers: [string, string][] = [
   .hpx :global(.hpx-word) {
     position: absolute; left: 0; top: 0; white-space: nowrap; line-height: 1; will-change: transform;
     pointer-events: none; user-select: none; --hpxs: 2px;
-    font-family: 'Titan One', sans-serif; font-weight: 400; text-transform: uppercase;
+    font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
   }
   .hpx :global(.hpx-wi) { position: relative; display: inline-block; }
   .hpx :global(.hpx-probe) { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
@@ -90,14 +90,14 @@ const layers: [string, string][] = [
   }
   .hpx :global(.hpx-scap) {
     position: absolute; left: 0; top: 0; display: flex; gap: 14px; align-items: baseline; justify-content: center;
-    font-family: 'Archivo', sans-serif; font-size: 18px; line-height: 1.45; will-change: opacity;
+    font-family: var(--font-text); font-size: 18px; line-height: 1.45; will-change: opacity;
   }
   .hpx :global(.hpx-port .hpx-scap) { font-size: 15px; gap: 12px; }
   .hpx :global(.hpx-scap.hpx-hasst) { align-items: center; gap: 20px; }
   .hpx :global(.hpx-st) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 1 1 auto; min-width: 0; user-select: none; }
   .hpx :global(.hpx-st > div) { padding: 2px 16px; border-left: 1px solid color-mix(in srgb, currentColor 16%, transparent); min-width: 0; }
   .hpx :global(.hpx-st > div:first-child) { border-left: 0; padding-left: 0; }
-  .hpx :global(.hpx-st strong) { display: block; font-family: 'Titan One', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.1; letter-spacing: .01em; }
+  .hpx :global(.hpx-st strong) { display: block; font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.1; letter-spacing: .01em; }
   .hpx :global(.hpx-st span) { display: block; margin-top: 5px; font-size: 13px; line-height: 1.35; opacity: .62; }
   .hpx :global(.hpx-port .hpx-scap.hpx-hasst) { gap: 12px; }
   .hpx :global(.hpx-port .hpx-st > div) { padding: 1px 10px; }
@@ -124,6 +124,6 @@ const layers: [string, string][] = [
   import { mountPressLine } from '../scripts/pressline.js';
   document.querySelectorAll<HTMLElement>('[data-pressline]').forEach((root) => {
     const stage = root.querySelector<HTMLElement>('[data-stage]');
-    if (stage) mountPressLine(root, stage, { entry: 'fade', font: 'Titan One' });
+    if (stage) mountPressLine(root, stage, { entry: 'fade', font: 'Le7 Display' });
   });
 </script>

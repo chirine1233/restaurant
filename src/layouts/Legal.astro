@@ -1,5 +1,5 @@
 ---
-// Gabarit des pages légales : colonne centrée de 760px, titre Titan, sections H2 + paragraphes.
+// Gabarit des pages légales : colonne centrée de 760px, titre en police du logo, sections H2 + paragraphes.
 import Base from './Base.astro';
 interface Section { h: string; p: string[] }
 interface Props { title: string; heading: string; intro: string; updated: string; sections: Section[]; description?: string }
@@ -35,7 +35,7 @@ const { title, heading, intro, updated, sections, description } = Astro.props;
   }
   .legal__content { display: flex; flex-direction: column; gap: 22px; width: 100%; max-width: 760px; }
   .legal__h1 {
-    font: 400 66px/.9 var(--font-display);
+    font: 400 66px/1 var(--font-display);
     letter-spacing: -.01em;
     text-transform: uppercase;
     color: var(--cream);
@@ -45,7 +45,7 @@ const { title, heading, intro, updated, sections, description } = Astro.props;
   .legal__body { display: flex; flex-direction: column; }
   .legal__body h2 {
     margin-top: 44px;
-    font: 400 26px/.9 var(--font-display);
+    font: 400 26px/1 var(--font-display);
     letter-spacing: -.01em;
     text-transform: uppercase;
     color: var(--cream);
@@ -60,6 +60,6 @@ const { title, heading, intro, updated, sections, description } = Astro.props;
   }
   @media (max-width: 809.98px) {
     .legal { padding: 130px 20px 90px; }
-    .legal__h1 { font-size: 37.4px; }
+    .legal__h1 { font-size: 31px; }
   }
 </style>

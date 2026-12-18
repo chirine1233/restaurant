@@ -26,7 +26,7 @@ npm run preview
 | `src/layouts/` | `Base.astro` (balises meta, polices, nav + pied de page) et `Legal.astro` (pages légales). |
 | `src/scripts/` | Moteur d'animation : `reveal.ts` (apparitions au scroll, titres mot à mot, compteurs), `slider.ts` (carrousels), `pressline.js` (la scène « Le smash » pilotée par le scroll). |
 | `src/styles/global.css` | Couleurs, typographie, boutons, apparitions. La couleur d'accent (`--yellow`) est le pêche du logo, `#ecbf97`. |
-| `public/` | Images, polices (Titan One, Archivo, Libre Baskerville pour le logo), favicon, image de partage. |
+| `public/` | Images, police Libre Baskerville (celle du logo, utilisée partout), favicon, image de partage. |
 | `tools/illustrations.py` | Génère les visuels provisoires (pizzas, boissons, desserts) de `public/img/*.svg`. |
 
 Points de rupture : bureau ≥ 1200 px, tablette 810–1199 px, mobile ≤ 809 px.

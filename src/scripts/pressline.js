@@ -36,7 +36,7 @@ const es = (e, t) => (n, r, i) => {
             try {
                 let t = document.createElement(`canvas`).getContext(`2d`);
                 if (t) {
-                    t.font = `400 200px "` + e + `", "Titan One", sans-serif`;
+                    t.font = `400 200px "` + e + `", "Libre Baskerville", serif`;
                     let n = t.measureText(`H`).actualBoundingBoxAscent / 200;
                     if (n > .5 && n < .95) return n
                 }
@@ -345,7 +345,7 @@ function Ko(e) {
 export function mountPressLine(root, stage, opts = {}) {
   const el = {};
   root.querySelectorAll('[data-ref]').forEach((n) => (el[n.dataset.ref] = n));
-  const font = opts.font || 'Titan One';
+  const font = opts.font || 'Le7 Display';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(pointer: fine)').matches;
   const fixed = reduced ? 1 : null;
