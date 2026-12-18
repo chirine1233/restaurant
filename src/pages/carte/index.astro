@@ -1,0 +1,76 @@
+---
+// Toute la carte : chaque produit, groupé par catégorie, menant à sa fiche.
+import Base from '../../layouts/Base.astro';
+import Heading from '../../components/Heading.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { menu, products, productPage as t } from '../../data/site';
+---
+<Base
+  title="La carte · Le 7e art · Burgers, pizzas & desserts à Bobigny"
+  description="Toute la carte du 7e art à Bobigny : burgers smashés, pizzas, ice tea, thé hibiscus, tiramisu, marbré et fondant. Une fiche pour chaque produit."
+>
+  <main class="carte">
+    <header class="carte__head">
+      <Heading parts={t.carteTitle} tag="h1" />
+      <p class="carte__intro" data-rv data-rv-y="14" data-rv-delay="0.15">{t.carteIntro}</p>
+      <nav class="carte__jump" aria-label="Catégories" data-rv data-rv-y="10" data-rv-delay="0.2">
+        {menu.tabs.map((c) => <a class="carte__jump-a t-btn" href={`#${c.id}`}>{c.label}</a>)}
+      </nav>
+    </header>
+
+    {menu.tabs.map((c) => (
+      <section class="carte__cat" id={c.id}>
+        <div class="carte__cat-head" data-rv data-rv-y="16">
+          <h2 class="carte__cat-h">{c.label}</h2>
+          <span class="carte__count">{String(c.items.length).padStart(2, '0')}</span>
+        </div>
+        <div class="carte__grid">
+          {products.filter((p) => p.cat === c.id).map((p, i) => <ProductCard p={p} i={i % 4} />)}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+
+<style>
+  .carte {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 88px;
+    width: 100%;
+    padding: 160px 40px 120px;
+  }
+  .carte > * { width: 100%; max-width: 1200px; }
+  .carte__head { display: flex; flex-direction: column; gap: 22px; }
+  .carte__intro { max-width: 560px; font: 400 19px/1.5 var(--font-text); color: var(--grey); }
+  .carte__jump { display: flex; flex-wrap: wrap; gap: 10px; }
+  .carte__jump-a {
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--cream);
+    text-decoration: none;
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .25);
+    transition: background .4s var(--ease), color .4s var(--ease);
+  }
+  .carte__jump-a:hover { background: var(--gold-grad); color: var(--bg); }
+  .carte__cat { display: flex; flex-direction: column; gap: 28px; scroll-margin-top: 100px; }
+  .carte__cat-head { display: flex; align-items: baseline; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .carte__cat-h { font: 400 44px/1 var(--font-display); text-transform: uppercase; }
+  .carte__count { font: 400 20px/1 var(--font-display); color: var(--yellow); }
+  .carte__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  @media (max-width: 1199.98px) {
+    .carte { padding: 130px 32px 100px; gap: 72px; }
+    .carte__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 809.98px) {
+    .carte { padding: 110px 20px 80px; gap: 56px; }
+    .carte__cat-h { font-size: 32px; }
+    .carte__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  }
+  @media (max-width: 480px) {
+    .carte__grid { grid-template-columns: 1fr; }
+  }
+</style>

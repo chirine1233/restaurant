@@ -1,6 +1,6 @@
 ---
 import Heading from './Heading.astro';
-import { menu, euro, imgSrc, veggieLabel } from '../data/site';
+import { menu, euro, imgSrc, veggieLabel, productHref, productPage } from '../data/site';
 import { leaf } from '../data/icons';
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -54,7 +54,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 <div class="mcard__copy">
                   <h3 class="mcard__name">{it.name}</h3>
                   <p class="mcard__desc">{it.desc}</p>
+                  <span class="mcard__more" aria-hidden="true">{productPage.see} →</span>
                 </div>
+                <a class="mcard__hit" href={productHref(it.name)} aria-label={`${it.name} : ${productPage.see.toLowerCase()}`}></a>
               </article>
             ))}
           </div>
@@ -205,6 +207,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     -webkit-user-drag: none;
   }
   .mcard__copy { position: relative; display: flex; flex-direction: column; gap: 10px; }
+  .mcard__hit { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+  .mcard__hit:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+  .mcard__more { font: 600 14px/1 var(--font-text); color: var(--yellow); opacity: .75; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .mcard:hover .mcard__more { opacity: 1; transform: translateX(4px); }
   .mcard__name {
     display: -webkit-box;
     -webkit-box-orient: vertical;

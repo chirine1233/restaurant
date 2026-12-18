@@ -1,0 +1,270 @@
+---
+// Fiche produit : une page par article de la carte (/carte/le-culte/, /carte/margherita/…).
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import {
+  products, categoryInfo, pairWith, ingredients, productPage as t,
+  euro, imgSrc, veggieLabel, brand, menu, type Product,
+} from '../../data/site';
+import { leaf } from '../../data/icons';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Product };
+const info = categoryInfo[p.cat];
+const tab = menu.tabs.find((x) => x.id === p.cat)!;
+const sameCat = products.filter((x) => x.cat === p.cat);
+const others = [...sameCat.slice(p.index + 1), ...sameCat.slice(0, p.index)].slice(0, 4);
+const pairs = (pairWith[p.cat] ?? []).map((c) => {
+  const list = products.filter((x) => x.cat === c);
+  return list[p.index % list.length];
+});
+const k = products.findIndex((x) => x.slug === p.slug);
+const prev = products[(k - 1 + products.length) % products.length];
+const next = products[(k + 1) % products.length];
+const tall = p.img.startsWith('drink-');
+
+const title = `${p.name} · ${info.singular} · Le 7e art Bobigny`;
+const description = `${p.name} (${info.singular.toLowerCase()}) au 7e art, 12 avenue Karl Marx à Bobigny : ${p.desc}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MenuItem',
+  name: p.name,
+  description: p.desc,
+  image: new URL(imgSrc(p.img), Astro.site).href,
+  ...(p.vegan ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+  offers: { '@type': 'Offer', price: p.price.toFixed(2), priceCurrency: 'EUR' },
+};
+---
+<Base title={title} description={description}>
+  <main class="prod">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <nav class="prod__crumbs t-eyebrow" aria-label="Fil d’Ariane" data-rv data-rv-y="10">
+      <a href="/carte/">{t.back}</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/carte/#${p.cat}`}>{tab.label}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{p.name}</span>
+    </nav>
+
+    <section class="prod__hero">
+      <div class={`prod__stage${tall ? ' prod__stage--tall' : ''}`} data-rv data-rv-y="30" data-rv-dur="1">
+        <div class="prod__halo" aria-hidden="true"></div>
+        <img class="prod__img" src={imgSrc(p.img)} alt={p.name} fetchpriority="high" decoding="async" />
+        <span class="prod__num" aria-hidden="true">{String(p.index + 1).padStart(2, '0')}</span>
+      </div>
+
+      <div class="prod__info">
+        <p class="t-eyebrow prod__cat" data-rv data-rv-y="12">{info.singular}</p>
+        <h1 class="prod__name" data-rv data-rv-y="24" data-rv-delay="0.05"><span class="gold-text">{p.name}</span></h1>
+        <div class="prod__meta" data-rv data-rv-y="14" data-rv-delay="0.1">
+          <span class="prod__price">{euro(p.price)}</span>
+          {p.vegan && <span class="prod__veg"><span class="prod__leaf" set:html={leaf} />{veggieLabel}</span>}
+        </div>
+        <p class="prod__desc" data-rv data-rv-y="14" data-rv-delay="0.14">{p.desc}</p>
+
+        <div class="prod__block" data-rv data-rv-y="14" data-rv-delay="0.18">
+          <h2 class="prod__h2">{info.inside}</h2>
+          <ul class="prod__chips">
+            {ingredients(p.desc).map((x) => <li>{x}</li>)}
+          </ul>
+        </div>
+
+        {p.cat === 'burgers' && (
+          <a class="prod__formula" href="/#tray" data-rv data-rv-y="14" data-rv-delay="0.22">
+            <span class="prod__formula-k">Formule</span>
+            <span>{t.formula(p.price)}</span>
+          </a>
+        )}
+
+        <dl class="prod__facts" data-rv data-rv-y="14" data-rv-delay="0.24">
+          <div><dt>Catégorie</dt><dd>{tab.label}</dd></div>
+          <div><dt>{t.priceNote}</dt><dd>{euro(p.price)}</dd></div>
+          <div><dt>Service</dt><dd>{t.served}</dd></div>
+        </dl>
+        <p class="prod__note" data-rv data-rv-y="10" data-rv-delay="0.26">{t.allergens}</p>
+
+        <div class="prod__ctas" data-rv data-rv-y="10" data-rv-delay="0.28">
+          <a class="btn btn--hot t-btn" href={brand.mapsUrl} target="_blank" rel="noopener">{t.cta}</a>
+          <a class="btn btn--ghost t-btn" href="/carte/">{t.ctaMenu}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="prod__more">
+      <h2 class="t-h2 prod__more-h" data-rv data-rv-y="20">{t.pairTitle}</h2>
+      <div class="prod__grid prod__grid--2">
+        {pairs.map((x, i) => <ProductCard p={x} i={i} />)}
+      </div>
+    </section>
+
+    {others.length > 0 && (
+      <section class="prod__more">
+        <h2 class="t-h2 prod__more-h" data-rv data-rv-y="20">{info.related}</h2>
+        <div class="prod__grid">
+          {others.map((x, i) => <ProductCard p={x} i={i} />)}
+        </div>
+      </section>
+    )}
+
+    <nav class="prod__pager" aria-label="Produits voisins">
+      <a href={prev.href} class="prod__pg">
+        <span class="t-eyebrow">← Précédent</span>
+        <span class="prod__pg-name">{prev.name}</span>
+      </a>
+      <a href={next.href} class="prod__pg prod__pg--next">
+        <span class="t-eyebrow">Suivant →</span>
+        <span class="prod__pg-name">{next.name}</span>
+      </a>
+    </nav>
+  </main>
+</Base>
+
+<style>
+  .prod {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 140px 40px 120px;
+    gap: 96px;
+  }
+  .prod > * { width: 100%; max-width: 1200px; }
+  .prod__crumbs { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); margin-bottom: -60px; }
+  .prod__crumbs a { color: var(--grey); text-decoration: none; transition: color .3s; }
+  .prod__crumbs a:hover { color: var(--yellow); }
+  .prod__crumbs [aria-current] { color: var(--yellow); }
+
+  .prod__hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: start; }
+  .prod__stage {
+    position: sticky;
+    top: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    border-radius: 32px;
+    background: radial-gradient(70% 60% at 50% 55%, rgba(241, 196, 94, .2), transparent 70%), var(--card);
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .18);
+    overflow: hidden;
+  }
+  .prod__halo {
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    bottom: 14%;
+    height: 12%;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .45);
+    filter: blur(22px);
+  }
+  .prod__img {
+    position: relative;
+    width: 84%;
+    height: 78%;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .55));
+    animation: prod-float 6s ease-in-out infinite;
+  }
+  .prod__stage--tall .prod__img { height: 86%; }
+  @keyframes prod-float { 50% { transform: translateY(-10px) rotate(-1deg); } }
+  @media (prefers-reduced-motion: reduce) { .prod__img { animation: none; } }
+  .prod__num {
+    position: absolute;
+    top: 22px;
+    left: 26px;
+    font: 400 22px/1 var(--font-display);
+    color: var(--muted);
+  }
+
+  .prod__info { display: flex; flex-direction: column; gap: 22px; padding-top: 18px; }
+  .prod__cat { color: var(--yellow); }
+  .prod__name { font: 400 clamp(52px, 6.4vw, 92px)/.9 var(--font-display); text-transform: uppercase; letter-spacing: -.01em; }
+  .prod__meta { display: flex; align-items: center; gap: 14px; }
+  .prod__price { font: 400 34px/1 var(--font-display); color: var(--cream); }
+  .prod__veg { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: rgba(70, 208, 122, .14); color: var(--green); font: 700 12px/1 var(--font-text); letter-spacing: .06em; text-transform: uppercase; }
+  .prod__leaf { display: inline-flex; width: 12px; height: 12px; }
+  .prod__leaf :global(svg) { width: 100%; height: 100%; }
+  .prod__desc { font: 400 20px/1.5 var(--font-text); color: var(--grey); max-width: 520px; }
+
+  .prod__block { display: flex; flex-direction: column; gap: 14px; }
+  .prod__h2 { font: 600 13px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .prod__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .prod__chips li {
+    padding: 10px 16px;
+    border-radius: 999px;
+    font: 600 15px/1 var(--font-text);
+    color: var(--cream);
+    background: var(--card-2);
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .22);
+  }
+
+  .prod__formula {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: var(--gold-grad);
+    color: var(--bg);
+    font: 600 16px/1.3 var(--font-text);
+    text-decoration: none;
+    box-shadow: 0 14px 40px -16px rgba(241, 196, 94, .6);
+    transition: transform .4s var(--ease);
+  }
+  .prod__formula:hover { transform: translateY(-2px); }
+  .prod__formula-k { padding: 6px 10px; border-radius: 999px; background: var(--bg); color: var(--yellow); font: 700 11px/1 var(--font-text); letter-spacing: .12em; text-transform: uppercase; }
+
+  .prod__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .prod__facts div { display: flex; flex-direction: column; gap: 8px; padding: 18px 16px 18px 0; }
+  .prod__facts div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+  .prod__facts dt { font: 400 14px/1.2 var(--font-text); color: var(--muted); }
+  .prod__facts dd { margin: 0; font: 600 16px/1.3 var(--font-text); color: var(--cream); }
+  .prod__note { font: 400 14px/1.5 var(--font-text); color: var(--muted); }
+  .prod__ctas { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+
+  .prod__more { display: flex; flex-direction: column; gap: 32px; }
+  .prod__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prod__grid--2 { grid-template-columns: repeat(2, 1fr); }
+
+  .prod__pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .prod__pg {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 28px;
+    border-radius: 24px;
+    background: var(--card);
+    color: var(--cream);
+    text-decoration: none;
+    transition: box-shadow .4s var(--ease);
+  }
+  .prod__pg:hover { box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .55); }
+  .prod__pg .t-eyebrow { color: var(--muted); }
+  .prod__pg--next { align-items: flex-end; text-align: right; }
+  .prod__pg-name { font: 400 26px/1 var(--font-display); text-transform: uppercase; }
+
+  @media (max-width: 1199.98px) {
+    .prod { padding: 120px 32px 100px; gap: 80px; }
+    .prod__hero { gap: 40px; }
+    .prod__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 809.98px) {
+    .prod { padding: 100px 20px 80px; gap: 64px; }
+    .prod__crumbs { margin-bottom: -40px; }
+    .prod__hero { grid-template-columns: 1fr; gap: 28px; }
+    .prod__stage { position: relative; top: 0; }
+    .prod__info { padding-top: 0; gap: 18px; }
+    .prod__desc { font-size: 17px; }
+    .prod__facts { grid-template-columns: 1fr; }
+    .prod__facts div, .prod__facts div + div { flex-direction: row; justify-content: space-between; padding: 14px 0; border-left: 0; }
+    .prod__facts div + div { border-top: 1px solid var(--line); }
+    .prod__facts dd { text-align: right; }
+    .prod__grid, .prod__grid--2 { grid-template-columns: 1fr; }
+    .prod__pg { padding: 20px; }
+    .prod__pg-name { font-size: 19px; }
+  }
+</style>

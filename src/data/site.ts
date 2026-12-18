@@ -136,6 +136,63 @@ export const menu = {
   ],
 };
 
+/* ---------- Fiches produit (/carte/<slug>/) ---------- */
+
+/** « L’Indé » → « l-inde », « Ice tea pêche » → « ice-tea-peche » */
+export const slugify = (s: string) =>
+  s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** Libellés propres à chaque catégorie sur les fiches produit. */
+export const categoryInfo: Record<string, { singular: string; inside: string; related: string }> = {
+  burgers: { singular: 'Burger', inside: 'Dans le burger', related: 'Les autres burgers' },
+  pizzas: { singular: 'Pizza', inside: 'Sur la pizza', related: 'Les autres pizzas' },
+  boissons: { singular: 'Boisson', inside: 'Dans le verre', related: 'Les autres boissons' },
+  desserts: { singular: 'Dessert', inside: 'Dans l’assiette', related: 'Les autres desserts' },
+};
+
+export type Product = MenuItem & { slug: string; href: string; cat: string; catLabel: string; index: number };
+
+export const products: Product[] = menu.tabs.flatMap((t) =>
+  t.items.map((it, index) => {
+    const slug = slugify(it.name);
+    return { ...it, slug, href: `/carte/${slug}/`, cat: t.id, catLabel: t.label, index };
+  }),
+);
+
+export const productHref = (name: string) => `/carte/${slugify(name)}/`;
+
+/** Découpe une description en ingrédients : « A, B et C. » → [« A », « B », « C »] */
+export const ingredients = (desc: string) =>
+  desc
+    .replace(/\.$/, '')
+    .split(/,\s*|\s+et\s+/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .map((x) => x.charAt(0).toUpperCase() + x.slice(1));
+
+/** Ce qu'on propose « pour compléter » selon la catégorie. */
+export const pairWith: Record<string, string[]> = {
+  burgers: ['boissons', 'desserts'],
+  pizzas: ['boissons', 'desserts'],
+  boissons: ['burgers', 'desserts'],
+  desserts: ['boissons', 'pizzas'],
+};
+
+export const productPage = {
+  back: 'Toute la carte',
+  priceNote: 'Prix indicatif',
+  veggieNote: 'Sans viande',
+  served: 'Sur place ou à emporter',
+  allergens: 'Allergènes : demandez la liste complète au comptoir, l’équipe vous renseigne.',
+  formula: (price: number) => `En formule avec frites et boisson : ${euro(price + tray.extra)}`,
+  pairTitle: 'Pour compléter',
+  cta: 'Nous trouver',
+  ctaMenu: 'Voir la carte',
+  see: 'Voir la fiche',
+  carteTitle: ['Toute', 'la carte.'],
+  carteIntro: 'Burgers smashés, pizzas, boissons fraîches et desserts : choisissez, on s’occupe du reste.',
+};
+
 export const tray = {
   label: 'Formule',
   headingStart: 'En',
@@ -259,9 +316,9 @@ export const footer = {
     {
       title: 'Carte',
       links: [
-        { label: 'Burgers', href: '/#menu' },
-        { label: 'Pizzas', href: '/#menu' },
-        { label: 'Boissons et desserts', href: '/#menu' },
+        { label: 'Burgers', href: '/carte/#burgers' },
+        { label: 'Pizzas', href: '/carte/#pizzas' },
+        { label: 'Boissons et desserts', href: '/carte/#boissons' },
       ],
     },
     {
