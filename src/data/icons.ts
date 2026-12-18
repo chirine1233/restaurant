@@ -1,11 +1,11 @@
 // Pictogrammes SVG
 /** Pictogramme du logo Le 7e art (cuillère et fourchette croisées en toit, fenêtre, deux barres),
  *  redessiné en vectoriel d'après le logo fourni. `cut` = couleur des petits arcs (celle du fond). */
-export const logoMark = (color = '#ECBF97', cut = '#0B0C0E') =>
+export const logoMark = (color = '#F1C45E', cut = '#1A150F') =>
   `<svg viewBox="0 5 380 266" fill="${color}" aria-hidden="true"><path d="M196.68,105.94 L100.67,222.00 L125.33,222.00 L211.32,118.06Z"/><path d="M166.38,113.68 L172.98,122.52 L188.21,111.16 L181.62,102.32Z"/><path d="M191.37,147.19 L247.15,222.00 L270.85,222.00 L206.60,135.83Z"/><g transform="translate(139.33,61.50) rotate(-36.71)"><path d="M0,-48 C20,-48 30,-26 30,-4 C30,20 17,37 6,43 L9.5,59 L-9.5,59 L-6,43 C-17,37 -30,20 -30,-4 C-30,-26 -20,-48 0,-48Z"/><path d="M-20,22 Q0,37 20,22" fill="none" stroke="${cut}" stroke-width="3.2" stroke-linecap="round"/></g><g transform="translate(235.87,73.47) rotate(39.60)"><rect x="-21.00" y="-56" width="4.6" height="46" rx="2.3"/><rect x="-11.60" y="-56" width="4.6" height="46" rx="2.3"/><rect x="-2.30" y="-56" width="4.6" height="46" rx="2.3"/><rect x="7.00" y="-56" width="4.6" height="46" rx="2.3"/><rect x="16.40" y="-56" width="4.6" height="46" rx="2.3"/><path d="M-22,-14 L22,-14 L22,-4 C22,16 12,30 6,33 L9.5,51 L-9.5,51 L-6,33 C-12,30 -22,16 -22,-4Z"/><path d="M-17,10 Q0,24 17,10" fill="none" stroke="${cut}" stroke-width="3.2" stroke-linecap="round"/></g><rect x="169" y="179" width="17" height="17"/><rect x="191" y="179" width="17" height="17"/><rect x="169" y="201" width="17" height="17"/><rect x="191" y="201" width="17" height="17"/><rect x="5" y="235" width="369" height="14"/><rect x="118" y="258" width="142" height="12"/></svg>`;
 
 export const pressMark = logoMark();
-export const marqueeMark = logoMark('#0B0C0E', '#ECBF97');
+export const marqueeMark = logoMark('#1A150F', '#F1C45E');
 
 export const leaf = `<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M12.6 1.2C6.5.8 2.2 3.6 2 8.3c0 .9.2 1.7.6 2.4L1 12.3l.8.8 1.6-1.6c.7.4 1.5.6 2.4.6 4.6-.2 7.3-4.6 6.8-10.9Z"/></svg>`;
 

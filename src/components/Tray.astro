@@ -74,8 +74,8 @@ const itemsJson = JSON.stringify(tray.items.map((i) => ({ name: i.name, price: i
     position: relative;
     width: 100%;
     border-radius: 28px;
-    background: #050506 radial-gradient(70% 90% at 42% 55%, rgba(255, 180, 40, .2), transparent 70%);
-    box-shadow: inset 0 0 0 1px rgba(236, 191, 151, .38);
+    background: #1f180f radial-gradient(70% 90% at 42% 55%, rgba(255, 196, 80, .3), transparent 70%);
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .5);
     padding: 48px 56px 44px;
     color: var(--cream);
     font-family: var(--font-text);
@@ -115,6 +115,7 @@ const itemsJson = JSON.stringify(tray.items.map((i) => ({ name: i.name, price: i
   }
   .hptr-h { margin: 0; font: 400 66px/.9 var(--font-display); letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
   .hptr-h em { font-style: normal; color: var(--hptr-accent); }
+  .hptr-h em .hptr-wd { background-image: var(--gold-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .hptr-p { margin: 16px 0 0; font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--grey); max-width: 30em; text-wrap: balance; }
   .hptr-eq { display: grid; grid-template-columns: 1.7fr auto 1.15fr auto .7fr; gap: 18px; align-items: center; margin: 16px 0 24px; }
   .hptr-eq figure { position: relative; margin: 0; height: clamp(170px, 24vw, 346px); min-width: 0; }

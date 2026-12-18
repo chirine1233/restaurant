@@ -50,15 +50,18 @@
 }
 
 :root {
-  --cream: #f5f2ea;
-  --cream-2: #efebe2;
-  --grey: #b0b3b8;
-  --muted: #868a90;
-  --card: #131518;
-  --card-2: #1b1e22;
-  --bg: #0b0c0e;
-  --yellow: #ecbf97; /* couleur d'accent : le pêche doré du logo Le 7e art */
-  --line: #ffffff1f;
+  --cream: #fbf6ea;
+  --cream-2: #f3ecdc;
+  --grey: #cfc5b3;
+  --muted: #a89c87;
+  --card: #251e15;
+  --card-2: #2f261b;
+  --bg: #1a150f; /* fond brun chaud, plus lumineux que le noir d'origine */
+  --yellow: #f1c45e; /* couleur d'accent : or */
+  /* dégradés dorés (aplats et textes) */
+  --gold-grad: linear-gradient(135deg, #ffe39a 0%, #f1c45e 42%, #dba63e 72%, #f6d27a 100%);
+  --gold-text: linear-gradient(180deg, #fff0bf 0%, #f6cf6c 42%, #e0a93f 78%, #f3c968 100%);
+  --line: #ffffff26;
   --green: #46d07a;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --font-display: 'Titan One', 'Titan One Placeholder', sans-serif;
@@ -141,6 +144,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .t-lead { font: 400 19px/1.5 var(--font-text); color: var(--grey); }
 .t-body { font: 400 17px/1.5 var(--font-text); color: var(--grey); }
 .accent { color: var(--yellow); }
+/* texte doré métallique : chaque mot porte le dégradé (compatible avec l'apparition mot à mot) */
+.accent .wr-w,
+.accent:not(:has(.wr-w)),
+.gold-text {
+  background-image: var(--gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 
 @media (max-width: 1199.98px) {
   .t-eyebrow { font-size: 11px; }
@@ -192,19 +205,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn:hover .btn__copy { inset: 0; }
 
 .btn--sm { --btn-h: 44px; padding: 0 22px; }
-.btn--hot { background-color: var(--yellow); color: var(--bg); border-color: rgba(236, 191, 151, 0); }
-.btn--hot:hover { background-color: var(--cream); }
+.btn--hot { background: var(--gold-grad); color: var(--bg); border-color: rgba(241, 196, 94, 0); box-shadow: 0 6px 24px rgba(241, 196, 94, .28); }
+.btn--hot:hover { background: var(--cream); }
 .btn--dark { background-color: var(--bg); color: var(--cream); }
-.btn--ghost { border-color: rgba(255, 255, 255, .2); background-color: rgba(11, 12, 14, 0); }
+.btn--ghost { border-color: rgba(255, 255, 255, .2); background-color: rgba(26, 21, 15, 0); }
 .btn--ghost:hover { border-color: var(--yellow); }
 .btn--glass {
   border-color: rgba(255, 255, 255, .2);
-  background-color: rgba(11, 12, 14, .62);
+  background-color: rgba(26, 21, 15, .62);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 .btn--glass:hover { border-color: var(--yellow); }
-.btn--outline-dark { border-color: rgba(11, 12, 14, .42); color: var(--bg); }
+.btn--outline-dark { border-color: rgba(26, 21, 15, .42); color: var(--bg); }
 .btn--outline-dark:hover { border-color: var(--bg); }
 .btn--block { width: 100%; }
 
