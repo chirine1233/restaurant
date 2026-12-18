@@ -1,6 +1,6 @@
 ---
 import Button from './Button.astro';
-import { nav, brand, ORDER_URL, orderLabel } from '../data/site';
+import { nav, brand, ORDER_URL, orderLabel, cartText } from '../data/site';
 import { pressMark } from '../data/icons';
 ---
 <header class="nav" data-nav>
@@ -16,6 +16,11 @@ import { pressMark } from '../data/icons';
     </nav>
 
     <div class="nav__actions">
+      <button class="nav__cart" type="button" data-cart-open aria-label="Panier vide" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+        <span class="nav__cart-l">{cartText.open}</span>
+        <span class="nav__cart-n" data-cart-count hidden>0</span>
+      </button>
       {ORDER_URL && (
         <Button href={ORDER_URL} variant="hot" size="sm" class="nav__order">{orderLabel}</Button>
       )}
@@ -103,6 +108,44 @@ import { pressMark } from '../data/icons';
   }
   .nav__link:hover { background-color: rgba(255, 255, 255, .08); }
   .nav__actions { display: flex; align-items: center; gap: 10px; }
+  .nav__cart {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px 0 14px;
+    border-radius: 999px;
+    color: var(--cream);
+    background: rgba(255, 255, 255, .06);
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .35);
+    font: 600 15px/1 var(--font-text);
+    cursor: pointer;
+    transition: background .3s var(--ease), color .3s var(--ease);
+  }
+  .nav__cart:hover { background: var(--gold-grad); color: var(--bg); }
+  .nav__cart:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+  .nav__cart-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: var(--bg);
+    font: 700 12px/1 var(--font-text);
+  }
+  .nav__cart-n[hidden] { display: none; }
+  .nav__cart:hover .nav__cart-n { background: var(--bg); color: var(--yellow); }
+  .nav__cart:global(.is-bump) { animation: cart-bump .5s var(--ease); }
+  @keyframes cart-bump { 30% { transform: scale(1.12); } }
+  @media (max-width: 809.98px) {
+    .nav__cart { width: 44px; padding: 0; justify-content: center; }
+    .nav__cart-l { display: none; }
+    .nav__cart-n { position: absolute; top: -4px; right: -4px; }
+  }
   .nav__menu {
     display: none;
     position: relative;

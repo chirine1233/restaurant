@@ -307,3 +307,5 @@ html.no-js [data-wr] .wr-w { opacity: 1; transform: none; }
   .sect__header { padding: 0 20px; }
   .sect__row { flex-direction: column; align-items: flex-start; gap: 16px; }
 }
+
+[hidden] { display: none !important; }

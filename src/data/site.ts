@@ -38,6 +38,7 @@ export const nav = [
   { label: 'Nous trouver', href: '/#locations' },
   { label: 'L’ambiance', href: '/#guests' },
   { label: 'Questions', href: '/#faq' },
+  { label: 'Contact', href: '/contact/' },
 ];
 
 export const orderLabel = 'Commander';
@@ -193,6 +194,41 @@ export const productPage = {
   carteIntro: 'Burgers smashés, pizzas, boissons fraîches et desserts : choisissez, on s’occupe du reste.',
 };
 
+/* ---------- Panier ---------- */
+export const cartText = {
+  title: 'Panier',
+  open: 'Panier',
+  empty: 'Votre panier est vide',
+  emptyHint: 'Ajoutez vos burgers, pizzas, boissons et desserts depuis la carte.',
+  browse: 'Voir la carte',
+  total: 'Total indicatif',
+  note: 'Présentez ce récapitulatif au comptoir du 12 avenue Karl Marx : on prépare tout à la minute. Prix indicatifs, le total est confirmé sur place.',
+  orderOnline: 'Commander en ligne',
+  call: 'Appeler pour commander',
+  sendMail: 'Envoyer la commande par e-mail',
+  directions: 'Itinéraire',
+  clear: 'Vider le panier',
+  add: 'Ajouter au panier',
+  addShort: 'Ajouter',
+  see: 'Voir le panier',
+};
+
+/* ---------- Page contact ---------- */
+export const contact = {
+  heading: ['Nous', 'contacter.'],
+  intro: 'Une question, une commande pour un groupe ou un événement ? Passez au comptoir ou écrivez-nous : l’équipe vous répond avec plaisir.',
+  visitTitle: 'Venir au 7e art',
+  visitText: 'Sur place ou à emporter, au cœur de Bobigny.',
+  hoursFallback: 'Horaires à jour sur Google Maps',
+  formTitle: 'Écrivez-nous',
+  formIntro: 'Votre message s’ouvre dans votre messagerie, prêt à être envoyé.',
+  subjects: ['Question', 'Commande pour un groupe', 'Événement / anniversaire', 'Autre'],
+  send: 'Envoyer le message',
+  noFormTitle: 'Le plus simple : passez nous voir',
+  noFormText: 'Pour une commande de groupe, un événement ou une question sur la carte, l’équipe vous répond directement au comptoir.',
+  faqLink: 'Consulter les questions fréquentes',
+};
+
 export const tray = {
   label: 'Formule',
   headingStart: 'En',
@@ -342,6 +378,7 @@ export const footer = {
       links: [
         ...(brand.phone ? [{ label: brand.phone, href: brand.phoneHref }] : []),
         ...(brand.email ? [{ label: 'Écrivez-nous', href: `mailto:${brand.email}` }] : []),
+        { label: 'Contact', href: '/contact/' },
         { label: 'Questions', href: '/#faq' },
         { label: 'Mentions légales', href: '/legal/imprint/' },
       ],

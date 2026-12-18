@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
 
 interface Props {
   title: string;
@@ -42,9 +43,12 @@ const ogImage = new URL('/og-image.jpg', Astro.site);
       <slot />
       <Footer />
     </div>
+    <CartDrawer />
     <script>
       import { initReveals } from '../scripts/reveal';
+      import { initCart } from '../scripts/cart';
       initReveals();
+      initCart();
     </script>
   </body>
 </html>

@@ -1,6 +1,6 @@
 ---
 import Heading from './Heading.astro';
-import { menu, euro, imgSrc, veggieLabel, productHref, productPage } from '../data/site';
+import { menu, euro, imgSrc, veggieLabel, productHref, productPage, slugify, cartText } from '../data/site';
 import { leaf } from '../data/icons';
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -57,6 +57,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   <span class="mcard__more" aria-hidden="true">{productPage.see} →</span>
                 </div>
                 <a class="mcard__hit" href={productHref(it.name)} aria-label={`${it.name} : ${productPage.see.toLowerCase()}`}></a>
+                <button class="mcard__add" type="button" data-add={slugify(it.name)} aria-label={`Ajouter ${it.name} au panier`}>
+                  <span aria-hidden="true">+</span><span class="mcard__add-l">{cartText.addShort}</span>
+                </button>
               </article>
             ))}
           </div>
@@ -209,8 +212,29 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .mcard__copy { position: relative; display: flex; flex-direction: column; gap: 10px; }
   .mcard__hit { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
   .mcard__hit:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
-  .mcard__more { font: 600 14px/1 var(--font-text); color: var(--yellow); opacity: .75; transition: opacity .4s var(--ease), transform .4s var(--ease); }
+  .mcard__more { display: flex; align-items: center; min-height: 40px; margin-top: 4px; font: 600 14px/1 var(--font-text); color: var(--yellow); opacity: .75; transition: opacity .4s var(--ease), transform .4s var(--ease); }
   .mcard:hover .mcard__more { opacity: 1; transform: translateX(4px); }
+  .mcard__add {
+    position: absolute;
+    right: 18px;
+    bottom: 20px;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px 0 13px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: var(--bg);
+    font: 700 14px/1 var(--font-text);
+    cursor: pointer;
+    box-shadow: 0 8px 22px -8px rgba(241, 196, 94, .7);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .mcard__add span:first-child { font-size: 19px; line-height: 0; }
+  .mcard__add:hover { transform: translateY(-2px) scale(1.04); }
+  .mcard__add:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
   .mcard__name {
     display: -webkit-box;
     -webkit-box-orient: vertical;

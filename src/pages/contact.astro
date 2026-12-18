@@ -1,0 +1,189 @@
+---
+// Page contact : coordonnées, itinéraire et formulaire (le message s'ouvre dans la messagerie du visiteur).
+import Base from '../layouts/Base.astro';
+import Heading from '../components/Heading.astro';
+import { brand, contact as t, footer } from '../data/site';
+import { logoMark } from '../data/icons';
+
+const socials = footer.social.filter((s) => s.href);
+const cards = [
+  { k: 'Adresse', v: brand.address.street, s: `${brand.address.zip} ${brand.address.city}`, href: brand.mapsUrl, cta: 'Itinéraire' },
+  { k: 'Horaires', v: brand.hours || t.hoursFallback, s: 'Sur place ou à emporter', href: brand.hours ? '' : brand.mapsUrl, cta: brand.hours ? '' : 'Voir' },
+  ...(brand.phone ? [{ k: 'Téléphone', v: brand.phone, s: 'Commandes et renseignements', href: brand.phoneHref, cta: 'Appeler' }] : []),
+  ...(brand.email ? [{ k: 'E-mail', v: brand.email, s: 'Réponse dans les meilleurs délais', href: `mailto:${brand.email}`, cta: 'Écrire' }] : []),
+];
+---
+<Base
+  title="Contact · Le 7e art · 12 avenue Karl Marx, Bobigny"
+  description="Contacter Le 7e art, fast-food au 12 avenue Karl Marx à Bobigny : adresse, itinéraire et formulaire de contact pour une question, une commande de groupe ou un événement."
+>
+  <main class="ct">
+    <header class="ct__head">
+      <Heading parts={t.heading} tag="h1" />
+      <p class="ct__intro" data-rv data-rv-y="14" data-rv-delay="0.15">{t.intro}</p>
+    </header>
+
+    <div class="ct__grid">
+      <section class="ct__left" aria-label="Coordonnées">
+        <div class="ct__visit" data-rv data-rv-y="20">
+          <span class="ct__visit-mark" aria-hidden="true" set:html={logoMark()} />
+          <h2 class="ct__visit-h">{t.visitTitle}</h2>
+          <p class="ct__visit-addr">{brand.fullAddress}</p>
+          <p class="ct__visit-t">{t.visitText}</p>
+          <a class="btn btn--dark t-btn" href={brand.mapsUrl} target="_blank" rel="noopener">Itinéraire</a>
+        </div>
+
+        <dl class="ct__cards">
+          {cards.map((c, i) => (
+            <div class="ct__card" data-rv data-rv-y="16" data-rv-delay={(0.05 + i * 0.06).toFixed(2)}>
+              <dt>{c.k}</dt>
+              <dd>
+                <span class="ct__v">{c.v}</span>
+                <span class="ct__s">{c.s}</span>
+                {c.href && <a class="ct__link" href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{c.cta} →</a>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {socials.length > 0 && (
+          <div class="ct__social" data-rv data-rv-y="12">
+            {socials.map((s) => <a href={s.href} target="_blank" rel="noopener">{s.label}</a>)}
+          </div>
+        )}
+      </section>
+
+      <section class="ct__right" data-rv data-rv-y="24" data-rv-delay="0.1">
+        {brand.email ? (
+          <form class="ct__form" data-contact={brand.email} novalidate>
+            <h2 class="ct__form-h">{t.formTitle}</h2>
+            <p class="ct__form-i">{t.formIntro}</p>
+            <div class="ct__row">
+              <label class="ct__f"><span>Nom</span><input name="name" type="text" autocomplete="name" required /></label>
+              <label class="ct__f"><span>Téléphone ou e-mail</span><input name="reply" type="text" autocomplete="email" required /></label>
+            </div>
+            <label class="ct__f">
+              <span>Sujet</span>
+              <select name="subject">{t.subjects.map((s) => <option>{s}</option>)}</select>
+            </label>
+            <label class="ct__f"><span>Message</span><textarea name="message" rows="6" required></textarea></label>
+            <p class="ct__err" data-contact-err hidden>Merci de remplir votre nom, un moyen de vous répondre et votre message.</p>
+            <button class="btn btn--hot t-btn ct__send" type="submit">{t.send}</button>
+          </form>
+        ) : (
+          <div class="ct__noform">
+            <h2 class="ct__form-h">{t.noFormTitle}</h2>
+            <p class="ct__form-i">{t.noFormText}</p>
+            <ul class="ct__list">
+              {t.subjects.slice(0, 3).map((s) => <li>{s}</li>)}
+            </ul>
+            <div class="ct__noform-ctas">
+              <a class="btn btn--hot t-btn" href={brand.mapsUrl} target="_blank" rel="noopener">Itinéraire</a>
+              <a class="btn btn--ghost t-btn" href="/#faq">{t.faqLink}</a>
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
+  </main>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-contact]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const v = (k: string) => String(d.get(k) || '').trim();
+      const err = form.querySelector<HTMLElement>('[data-contact-err]')!;
+      if (!v('name') || !v('reply') || !v('message')) { err.hidden = false; return; }
+      err.hidden = true;
+      const body = `${v('message')}\n\n—\n${v('name')}\nPour me répondre : ${v('reply')}`;
+      location.href = `mailto:${form.dataset.contact}?subject=${encodeURIComponent(`${v('subject')} – site Le 7e art`)}&body=${encodeURIComponent(body)}`;
+    });
+  });
+</script>
+
+<style>
+  .ct { display: flex; flex-direction: column; align-items: center; gap: 64px; width: 100%; padding: 160px 40px 120px; }
+  .ct > * { width: 100%; max-width: 1200px; }
+  .ct__head { display: flex; flex-direction: column; gap: 22px; }
+  .ct__intro { max-width: 600px; font: 400 19px/1.5 var(--font-text); color: var(--grey); }
+  .ct__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: start; }
+  .ct__left { display: flex; flex-direction: column; gap: 16px; }
+
+  .ct__visit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 34px;
+    border-radius: 28px;
+    background: var(--gold-grad);
+    color: var(--bg);
+    overflow: hidden;
+    box-shadow: 0 30px 80px -34px rgba(241, 196, 94, .55);
+  }
+  .ct__visit-mark { position: absolute; right: -30px; bottom: -26px; width: 230px; opacity: .14; }
+  .ct__visit-mark :global(svg) { width: 100%; height: auto; fill: var(--bg); }
+  .ct__visit-mark :global(svg path), .ct__visit-mark :global(svg rect) { fill: var(--bg); }
+  .ct__visit-h { font: 400 34px/1 var(--font-display); text-transform: uppercase; }
+  .ct__visit-addr { font: 700 19px/1.35 var(--font-text); }
+  .ct__visit-t { font: 400 16px/1.5 var(--font-text); color: rgba(26, 21, 15, .78); margin-bottom: 8px; }
+
+  .ct__cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0; }
+  .ct__card { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 22px; background: var(--card); }
+  .ct__card dt { font: 600 12px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .ct__card dd { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+  .ct__v { font: 600 17px/1.35 var(--font-text); color: var(--cream); overflow-wrap: anywhere; }
+  .ct__s { font: 400 14px/1.4 var(--font-text); color: var(--grey); }
+  .ct__link { margin-top: 6px; font: 600 14px/1 var(--font-text); color: var(--yellow); text-decoration: none; }
+  .ct__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .ct__social { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ct__social a { padding: 10px 16px; border-radius: 999px; background: var(--card); color: var(--cream); text-decoration: none; font: 600 14px/1 var(--font-text); }
+
+  .ct__form, .ct__noform {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 36px;
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px rgba(241, 196, 94, .2);
+  }
+  .ct__form-h { font: 400 36px/1 var(--font-display); text-transform: uppercase; }
+  .ct__form-i { font: 400 16px/1.5 var(--font-text); color: var(--grey); }
+  .ct__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ct__f { display: flex; flex-direction: column; gap: 8px; font: 600 13px/1 var(--font-text); color: var(--grey); }
+  .ct__f input, .ct__f select, .ct__f textarea {
+    width: 100%;
+    padding: 15px 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--cream);
+    font: 400 16px/1.4 var(--font-text);
+    box-shadow: inset 0 0 0 1px var(--line);
+    transition: box-shadow .3s var(--ease);
+  }
+  .ct__f textarea { resize: vertical; min-height: 140px; }
+  .ct__f input:focus, .ct__f select:focus, .ct__f textarea:focus { outline: none; box-shadow: inset 0 0 0 2px var(--yellow); }
+  .ct__err { font: 600 14px/1.4 var(--font-text); color: #ff9b7a; }
+  .ct__send { align-self: flex-start; }
+  .ct__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .ct__list li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--bg); font: 600 16px/1.2 var(--font-text); }
+  .ct__list li::before { content: ''; width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--gold-grad); }
+  .ct__noform-ctas { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px; }
+
+  @media (max-width: 1199.98px) {
+    .ct { padding: 130px 32px 100px; }
+    .ct__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 809.98px) {
+    .ct { padding: 110px 20px 80px; gap: 44px; }
+    .ct__visit, .ct__form, .ct__noform { padding: 26px 22px; }
+    .ct__cards, .ct__row { grid-template-columns: 1fr; }
+    .ct__form-h { font-size: 30px; }
+    .ct__noform-ctas .btn { width: 100%; }
+  }
+</style>
